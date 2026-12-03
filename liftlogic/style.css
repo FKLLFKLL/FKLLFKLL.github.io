@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; --ink: #2b2620; --paper: #f6efe2; --accent: #a4622a; }
+@media (prefers-color-scheme: dark) { :root { --ink: #efe6d6; --paper: #1f1b17; --accent: #e0a060; } }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .25rem; }
+a { color: var(--accent); }
+.meta, .back { font-size: .9rem; opacity: .75; }
+.links { padding: 0; list-style: none; }
+.links li { margin: .5rem 0; font-size: 1.1rem; }
