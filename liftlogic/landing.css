@@ -1,0 +1,199 @@
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --wall:#FFD75E;--wall-deep:#F4BE2C;--ink:#102A3A;--ivory:#FFF8E8;--tile:#FFF3D6;
+  --coral:#FF7A5C;--coral-deep:#D9573A;--mint:#9FCFBC;--teal:#3F7F78;--teal-deep:#2A5E5F;--navy:#1E3A4C;
+  --brass:#C8962E;--brass-hi:#F3D67A;--brass-lo:#8A6417;--brass-line:#5f4410;
+  --brass-frame:linear-gradient(135deg,var(--brass-hi),var(--brass) 38%,var(--brass-lo) 62%,var(--brass-hi));
+  --display:"Lilita One","Arial Rounded MT Bold",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--brass) var(--wall);scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 17px/1.5 "Nunito",system-ui,sans-serif;caret-color:var(--coral)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+::selection{background:var(--coral);color:var(--ivory)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:.005em;margin:0}
+h2{font-size:clamp(2rem,5.4vw,3.25rem);line-height:1.05}
+p{margin:0;text-wrap:pretty}
+.lede{font-size:1.12rem;font-weight:600;max-width:46ch;margin-top:.7em;text-wrap:balance}
+
+/* ---------- shared pieces of the lobby ---------- */
+.plaque{position:relative;padding:10px;border-radius:18px;background:var(--brass-frame);box-shadow:0 0 0 2px var(--brass-line),0 9px 10px -5px rgb(84 56 0/.6)}
+.plaque-in{background:var(--ivory);border-radius:10px;border:2px solid var(--ink)}
+.call{display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 10px;border-radius:999px;text-decoration:none;
+  background:var(--ink);color:var(--ivory);font:400 1.15rem/1 var(--display);letter-spacing:.02em;
+  box-shadow:0 6px 0 -1px #06131c,0 14px 18px -8px rgb(16 42 58/.6);transition:transform .25s var(--out),box-shadow .25s var(--out)}
+.call:hover{transform:translateY(-2px);box-shadow:0 8px 0 -1px #06131c,0 18px 22px -8px rgb(16 42 58/.6)}
+.call:active{transform:translateY(3px);box-shadow:0 2px 0 -1px #06131c,0 6px 8px -6px rgb(16 42 58/.6)}
+.call i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--coral) 9% 62%,var(--coral-deep) 63%);box-shadow:0 0 0 3px var(--brass-hi),0 0 0 5px var(--brass-lo)}
+.call i::before{content:"";width:17px;height:13px;margin-top:-2px;background:var(--ivory);clip-path:polygon(50% 0,100% 100%,0 100%)}
+/* Apple's own badge, used as supplied: no restyling, no motion, clear space of a quarter of its height */
+.badge{display:inline-block;border-radius:10px}
+.badge img{height:56px;width:auto;max-width:none}
+.frame{text-align:center}
+.frame b{display:block;aspect-ratio:1;border-radius:8px;padding:7px;background:linear-gradient(135deg,var(--brass-hi),var(--brass) 45%,var(--brass-lo) 70%,var(--brass-hi));
+  box-shadow:0 0 0 2px var(--brass-line),0 7px 8px -4px rgb(84 56 0/.6);transition:transform .5s var(--out)}
+.frame b img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:var(--ivory);border:2px solid var(--ink);border-radius:3px}
+.frame span{display:block;margin-top:9px;font:400 1rem/1.1 var(--display)}
+.frame small{display:block;margin-top:2px;font-size:.82rem;line-height:1.25;font-weight:700;color:#4a3a05;text-wrap:balance}
+.rail,.scene::after{height:14px;background:linear-gradient(180deg,var(--brass-line) 0 2px,var(--brass-hi) 2px 5px,var(--brass) 5px 10px,var(--brass-lo) 10px 12px,var(--brass-line) 12px)}
+.room{padding:clamp(56px,9vw,104px) 20px}
+.in{max-width:1120px;margin:0 auto}
+
+/* ---------- the lobby (first screen) ---------- */
+.hero{position:relative;display:flex;flex-direction:column}
+.scene{position:relative;height:54svh;min-height:300px;background:url(assets/lobby-1320.jpg) 42% 18%/auto 132% no-repeat var(--wall)}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0}
+.hero .plaque{margin:-56px auto 0;width:min(560px,calc(100% - 32px))}
+.hero .plaque-in{padding:14px 18px 20px;text-align:center}
+.hero .plaque-in>img{width:min(230px,62%);margin:-4px auto 2px}
+h1{font-size:clamp(1.7rem,6.4vw,2.6rem);line-height:1.08;margin-bottom:.35em}
+.hero .lede{margin:0 auto 1.1em;max-width:30ch;font-size:1rem}
+.facts{margin-top:16px;font-size:.86rem;font-weight:800;letter-spacing:.02em;color:#3d5563}
+.facts span{display:block;white-space:nowrap}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:26px 16px 34px;scroll-snap-type:x mandatory;scrollbar-width:none;justify-content:safe center}
+.gallery .frame{flex:0 0 132px;scroll-snap-align:center;display:flex;flex-direction:column}
+.tag{flex:1;margin-top:9px;padding:6px 5px 7px;background:var(--ivory);border:2px solid var(--ink);border-radius:6px}
+.tag span{margin:0;font-size:.98rem}
+.tag small{color:#3d5563}
+
+/* ---------- try the lift ---------- */
+.try-grid{display:grid;gap:28px;justify-items:center}
+.try-copy{width:100%;max-width:520px}
+.lift{width:min(400px,100%);padding:12px 12px 0;border-radius:24px 24px 6px 6px;
+  background:linear-gradient(100deg,var(--brass-lo),var(--brass-hi) 18%,var(--brass) 46%,var(--brass-hi) 70%,var(--brass-lo));
+  box-shadow:0 0 0 2px var(--brass-line),0 14px 14px -8px rgb(84 56 0/.65),inset 0 0 0 2px rgb(255 255 255/.35)}
+.floors{display:flex;justify-content:center;gap:4px;margin:0 0 10px;padding:7px 8px;border-radius:10px;background:var(--navy);
+  font:800 .9rem/1 "Nunito",sans-serif;color:#8FA9B4;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.floors b{color:var(--ink);background:var(--wall);border-radius:5px;padding:2px 0;margin:-2px 0}
+.floors span,.floors b{min-width:1.7em;text-align:center}
+.car{background:var(--teal-deep);padding:8px;border-radius:6px 6px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{--face:var(--ivory);--lip:#dccfa9;position:relative;aspect-ratio:1;border:0;padding:0;border-radius:7px;background:linear-gradient(var(--face) calc(100% - 5px),var(--lip) 0);font:inherit;color:inherit}
+.cell:nth-child(8n+2),.cell:nth-child(8n+4),.cell:nth-child(8n+5),.cell:nth-child(8n+7){--face:var(--mint);--lip:#7fb5a0}
+.car button.cell{--face:var(--ivory);--lip:#dccfa9;cursor:pointer;transition:transform .3s var(--out),box-shadow .3s var(--out)}
+button.cell img{width:100%;height:calc(100% - 5px);object-fit:cover;object-position:50% 10%;border-radius:7px 7px 0 0}
+button.cell:hover{transform:translateY(-3px)}
+.car button.cell[aria-pressed=true]{transform:translateY(-3px);box-shadow:0 0 0 3px var(--coral),0 10px 12px -2px rgb(0 0 0/.4)}
+/* marks: a cross for "must stay empty", a ring for "the rule looks here" */
+.cell::after{content:"";position:absolute;inset:22%;opacity:0;transform:scale(.5);transition:opacity .35s var(--out),transform .5s var(--out);transition-delay:var(--d,0ms);pointer-events:none}
+.cell.x::after{opacity:1;transform:none;
+  background:linear-gradient(45deg,transparent 43%,var(--coral-deep) 44% 56%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--coral-deep) 44% 56%,transparent 57%)}
+.cell.o::after{opacity:1;transform:none;inset:7%;border-radius:50%;border:4px solid var(--ink);box-shadow:0 0 0 2px var(--ivory),inset 0 0 0 2px var(--ivory)}
+.sill{display:flex;align-items:center;justify-content:center;gap:10px;height:34px;margin:0 -12px;background:var(--navy);color:var(--mint);
+  font:800 .8rem/1 "Nunito",sans-serif;letter-spacing:.22em;border-radius:0 0 6px 6px}
+.sill::before,.sill::after{content:"";flex:0 0 22%;height:4px;background:var(--mint);border-radius:2px;opacity:.6}
+.rule{width:min(460px,100%)}
+.rule .plaque-in{display:grid;align-content:center;padding:16px 20px 18px;min-height:10.8rem}
+.rule-name{font:400 1.35rem/1.1 var(--display)}
+.rule-text{margin-top:.3em;font-weight:700;font-size:1.08rem}
+.rule-key{margin-top:.5em;font-size:.92rem;font-weight:600;color:#3d5563}
+
+/* ---------- the portrait wall ---------- */
+.cast{background:linear-gradient(180deg,var(--wall) 0,#FFD052 100%)}
+.wall{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}
+.wall .duo b{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.wall .duo b img{min-width:0}
+
+/* ---------- inside the lift: real screens ---------- */
+.shots{background:var(--navy);color:var(--ivory)}
+.shots :focus-visible{outline-color:var(--wall)}
+.shots ::selection{background:var(--wall);color:var(--ink)}
+.shots .lede{color:#DCEBE4}
+.strip{display:flex;gap:22px;margin:34px -20px 0;padding:10px 20px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--brass) transparent;scrollbar-width:thin}
+.strip figure{flex:0 0 min(64%,280px);margin:0;scroll-snap-align:center}
+.strip img{width:100%;border-radius:22px;border:3px solid var(--ink);box-shadow:0 0 0 5px var(--brass),0 0 0 7px var(--brass-lo),0 22px 26px -14px rgb(0 0 0/.7)}
+.strip figcaption{margin:20px 4px 0;font-weight:700;font-size:.98rem;line-height:1.35;color:#F3EBD7;text-wrap:balance}
+
+/* ---------- the directory ---------- */
+.board{margin-top:34px}
+.dir{margin:0;padding:8px 22px}
+.dir div{padding:16px 0;border-bottom:2px dotted rgb(16 42 58/.28)}
+.dir div:last-child{border-bottom:0}
+.dir dt{font:400 1.3rem/1.15 var(--display)}
+.dir dd{margin:.25em 0 0;font-weight:600;color:#2c4452;text-wrap:pretty}
+.nb{white-space:nowrap}
+
+/* ---------- the way up ---------- */
+.up{padding-bottom:0;overflow:hidden}
+.up-grid{display:grid;justify-items:center;gap:34px}
+.panel{width:min(460px,100%)}
+.panel .plaque-in{padding:24px 24px 28px;text-align:center}
+.up h2{font-size:clamp(2.6rem,9vw,4rem)}
+.up p{margin:.45em auto 1.2em;font-weight:700;font-size:1.1rem;max-width:30ch;text-wrap:balance}
+.up .call{font-size:1.2rem}
+.stage{display:grid;justify-items:center;align-items:end}
+.stage>*{grid-area:1/1}
+.door{width:280px;transform:translateX(-36px)}
+.op{width:200px;transform:translateX(74px);filter:drop-shadow(0 8px 6px rgb(16 42 58/.25))}
+
+footer{background:var(--ink);color:#DCE6E2;padding:26px 20px 34px;font-size:.95rem;font-weight:600}
+footer :focus-visible{outline-color:var(--wall)}
+footer ::selection{background:var(--wall);color:var(--ink)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+footer .brand{display:flex;align-items:center;gap:10px;font:400 1.15rem/1 var(--display);color:var(--ivory);margin-right:auto}
+footer .brand img{width:34px;height:34px;border-radius:8px}
+footer a{padding:6px 0;text-decoration-color:rgb(220 230 226/.5)}
+footer a:hover{color:var(--wall);text-decoration-color:currentColor}
+footer small{flex-basis:100%;font-size:.8rem;font-weight:500;color:#B5D6C8;text-wrap:balance}
+
+@media (min-width:700px){
+  .wall{grid-template-columns:repeat(5,minmax(0,1fr));gap:38px 26px}
+  .wall .frame span{font-size:1.1rem}
+  .wall .frame small{font-size:.88rem}
+  .dir{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;padding:10px 30px}
+  .dir div:nth-last-child(2){border-bottom:0}
+}
+@media (min-width:900px){
+  .try-grid{grid-template:"copy lift" auto "rule lift" auto/minmax(0,1fr) 400px;gap:26px 6vw;justify-items:start}
+  .try-copy{grid-area:copy;max-width:none;align-self:end}
+  .lift{grid-area:lift;justify-self:end;align-self:center}
+  .rule{grid-area:rule;align-self:start}
+  .rule .plaque-in{min-height:9.2rem}
+  .wall{gap:44px 34px}
+  .wall .frame:nth-child(odd){transform:translateY(12px)}
+  .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin:44px 0 0;padding:8px 8px 40px;overflow:visible}
+  .strip figure:nth-child(even){transform:translateY(34px)}
+  .up-grid{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;gap:7vw}
+  .stage{order:-1;align-self:end}
+  .door{width:370px;transform:translateX(-44px)}
+  .op{width:250px;transform:translateX(104px)}
+}
+@media (hover:hover) and (min-width:900px){
+  .wall .frame:hover b{transform:rotate(-2deg) translateY(-3px)}
+  .wall .frame:nth-child(even):hover b{transform:rotate(2deg) translateY(-3px)}
+}
+/* the lobby as one picture, plaque on the right wall */
+@media (min-width:1100px){
+  .hero{--h:max(100svh,860px);--wimg:max(100vw,calc(var(--h) * 1.7915));display:block;min-height:var(--h);
+    background:url(assets/lobby-wide.jpg) no-repeat var(--wall);background-size:cover;
+    /* keep the operator's hand clear of the plaque on tall, narrow windows */
+    background-position:min(0px,calc(96vw - min(480px,37vw) - 24px - .546 * var(--wimg))) 50%}
+  .scene{display:none}
+  .wallside{position:absolute;right:0;top:0;bottom:0;width:41%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 4vw 4vh 0}
+  .hero .plaque{margin:0;width:min(480px,100%)}
+  .hero .plaque-in{padding:20px 34px 28px}
+  .hero .plaque-in>img{width:264px}
+  .hero .lede{font-size:1.05rem}
+  .gallery{position:relative;overflow:visible;margin-top:22px;padding:24px 10px 0;gap:14px;width:min(480px,100%);justify-content:flex-start;
+    background:linear-gradient(180deg,var(--brass-line) 0 2px,var(--brass-hi) 2px 5px,var(--brass) 5px 10px,var(--brass-lo) 10px 12px,var(--brass-line) 12px) 0 0/100% 14px no-repeat}
+  /* two straps from the plaque down to the bar */
+  .gallery::after{content:"";position:absolute;left:0;right:0;top:-22px;height:24px;
+    background:linear-gradient(90deg,var(--brass-line) 0 2px,var(--brass) 2px 8px,var(--brass-line) 8px) 16% 0/10px 100% no-repeat,
+      linear-gradient(90deg,var(--brass-line) 0 2px,var(--brass) 2px 8px,var(--brass-line) 8px) 84% 0/10px 100% no-repeat}
+  .gallery .frame{position:relative;flex:1 1 0;min-width:0}
+  .gallery .frame::before{content:"";position:absolute;left:50%;top:-10px;width:8px;height:10px;margin-left:-4px;background:var(--brass-lo);box-shadow:0 0 0 2px var(--brass-line)}
+}
+/* between 1100 and 1280 the hanging frames are too narrow for a rule line: names only */
+@media (min-width:1100px) and (max-width:1279px){
+  .tag small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}

@@ -3,17 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lift Logic</title>
-<link rel="stylesheet" href="style.css">
+<title>Lift Logic: pack the lift, keep the peace</title>
+<meta name="description" content="A calm logic puzzle for iPhone and iPad. Every passenger has a rule about where they stand; fit them all into the lift. 105 handmade puzzles, free on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6842235384">
+<meta name="theme-color" content="#FFD75E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lift Logic: pack the lift, keep the peace">
+<meta property="og:description" content="Every passenger has a rule about where they stand. Fit them all into the lift. Free on the App Store.">
+<meta property="og:url" content="https://fkllfkll.github.io/liftlogic/">
+<meta property="og:image" content="https://fkllfkll.github.io/liftlogic/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/lilita-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
 <main>
-<h1>Lift Logic</h1>
-<p>A calm logic puzzle for iPhone: fill the lift so every passenger's rule holds at once.</p>
-<ul class="links">
-<li><a href="support.html">Support</a></li>
-<li><a href="privacy.html">Privacy Policy</a></li>
-</ul>
+
+<section class="hero">
+  <div class="scene" role="img" aria-label="The lift operator welcomes you into a yellow lobby with brass lift doors"></div>
+  <div class="wallside">
+    <div class="plaque"><div class="plaque-in">
+      <img src="assets/title.webp" alt="Lift Logic" width="660" height="440">
+      <h1>Pack the lift.<br>Keep the peace.</h1>
+      <p class="lede">Every passenger has an opinion about where they stand. You're the lift operator.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6842235384"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+      <p class="facts"><span>Free · 105 handmade puzzles</span><span>15 passengers · iPhone &amp; iPad</span></p>
+    </div></div>
+    <div class="gallery" aria-label="Some of the passengers">
+      <div class="frame"><b><img src="assets/introvert.webp" alt="" width="320" height="320"></b><p class="tag"><span>Introvert</span><small>Nobody within 2 steps</small></p></div>
+      <div class="frame"><b><img src="assets/janitor.webp" alt="" width="320" height="320"></b><p class="tag"><span>Janitor</span><small>Corners only</small></p></div>
+      <div class="frame"><b><img src="assets/ceo.webp" alt="" width="320" height="320"></b><p class="tag"><span>CEO</span><small>A clear path to the door</small></p></div>
+      <div class="frame"><b><img src="assets/bodyguard.webp" alt="" width="320" height="320"></b><p class="tag"><span>Bodyguard</span><small>Right beside the CEO</small></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rail"></div>
+
+<section class="room try" id="try">
+  <div class="in try-grid">
+    <div class="try-copy">
+      <h2>Everyone has one rule.</h2>
+      <p class="lede">Tap a passenger in this lift to see theirs. In the game you drag them in yourself, and a level is done when every rule holds at once.</p>
+    </div>
+    <div class="lift">
+      <div class="floors" aria-hidden="true"><b>1</b><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>…</span><span>105</span></div>
+      <div class="car" id="car" role="group" aria-label="An example lift, four squares by four, with the door at the bottom">
+        <button class="cell" type="button" aria-pressed="false" data-n="The Janitor" data-r="Must stand in a corner." data-k="The ringed squares are the only places a Janitor fits." data-o="0 3 12 15"><img src="assets/janitor.webp" alt="Janitor" width="320" height="320"></button>
+        <div class="cell x"></div>
+        <div class="cell x"></div>
+        <button class="cell" type="button" aria-pressed="true" data-n="The Introvert" data-r="Nobody may stand within 2 steps." data-k="The crossed squares have to stay empty." data-x="1 2 6 7 11"><img src="assets/introvert.webp" alt="Introvert" width="320" height="320"></button>
+        <button class="cell" type="button" aria-pressed="false" data-n="The Extrovert" data-r="Wants company in a square beside them." data-k="Someone has to stand in one of the ringed squares." data-o="0 5 8"><img src="assets/extrovert.webp" alt="Extrovert" width="320" height="320"></button>
+        <div class="cell"></div>
+        <div class="cell x"></div>
+        <div class="cell x"></div>
+        <div class="cell"></div>
+        <button class="cell" type="button" aria-pressed="false" data-n="The CEO" data-r="Nobody may stand between them and the door." data-k="The crossed square has to stay empty." data-x="13"><img src="assets/ceo.webp" alt="CEO" width="320" height="320"></button>
+        <button class="cell" type="button" aria-pressed="false" data-n="The Bodyguard" data-r="Must stand right beside the CEO." data-k="The ringed square is where the CEO stands." data-o="9"><img src="assets/bodyguard.webp" alt="Bodyguard" width="320" height="320"></button>
+        <div class="cell x"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+      <div class="sill" aria-hidden="true">DOOR</div>
+    </div>
+    <div class="plaque rule"><div class="plaque-in" aria-live="polite">
+      <p class="rule-name" id="rule-name">The Introvert</p>
+      <p class="rule-text" id="rule-text">Nobody may stand within 2 steps.</p>
+      <p class="rule-key" id="rule-key">The crossed squares have to stay empty.</p>
+    </div></div>
+  </div>
+</section>
+
+<div class="rail"></div>
+
+<section class="room cast" id="passengers">
+  <div class="in">
+    <h2>Meet all fifteen.</h2>
+    <p class="lede">The campaign introduces them one at a time. Then they start sharing a lift.</p>
+    <ul class="wall">
+      <li class="frame"><b><img src="assets/normal.webp" alt="" width="320" height="320" loading="lazy"></b><span>Normal Person</span><small>Stands anywhere</small></li>
+      <li class="frame"><b><img src="assets/introvert.webp" alt="" width="320" height="320" loading="lazy"></b><span>Introvert</span><small>Nobody within 2 steps</small></li>
+      <li class="frame"><b><img src="assets/extrovert.webp" alt="" width="320" height="320" loading="lazy"></b><span>Extrovert</span><small>Wants company beside them</small></li>
+      <li class="frame"><b><img src="assets/janitor.webp" alt="" width="320" height="320" loading="lazy"></b><span>Janitor</span><small>Corners only</small></li>
+      <li class="frame"><b><img src="assets/guard.webp" alt="" width="320" height="320" loading="lazy"></b><span>Security Guard</span><small>Back row, nobody in front</small></li>
+      <li class="frame"><b><img src="assets/operator.webp" alt="" width="320" height="320" loading="lazy"></b><span>Elevator Operator</span><small>The row at the door</small></li>
+      <li class="frame"><b><img src="assets/ceo.webp" alt="" width="320" height="320" loading="lazy"></b><span>CEO</span><small>A clear path to the door</small></li>
+      <li class="frame"><b><img src="assets/bodyguard.webp" alt="" width="320" height="320" loading="lazy"></b><span>Bodyguard</span><small>Right beside the CEO</small></li>
+      <li class="frame"><b><img src="assets/butterfly.webp" alt="" width="320" height="320" loading="lazy"></b><span>Social Butterfly</span><small>At least two neighbours</small></li>
+      <li class="frame"><b><img src="assets/courier.webp" alt="" width="320" height="320" loading="lazy"></b><span>Courier</span><small>Takes up four squares</small></li>
+      <li class="frame duo"><b><img src="assets/parent.webp" alt="" width="320" height="320" loading="lazy"><img src="assets/child.webp" alt="" width="320" height="320" loading="lazy"></b><span>Parent &amp; Child</span><small>Stay side by side</small></li>
+      <li class="frame"><b><img src="assets/rook.webp" alt="" width="320" height="320" loading="lazy"></b><span>Rook</span><small>Nobody in its row or column</small></li>
+      <li class="frame"><b><img src="assets/bishop.webp" alt="" width="320" height="320" loading="lazy"></b><span>Bishop</span><small>Nobody on its diagonals</small></li>
+      <li class="frame"><b><img src="assets/knight.webp" alt="" width="320" height="320" loading="lazy"></b><span>Knight</span><small>Nobody a knight's move away</small></li>
+      <li class="frame"><b><img src="assets/queen.webp" alt="" width="320" height="320" loading="lazy"></b><span>Queen</span><small>Nobody in its row, column or diagonals</small></li>
+    </ul>
+  </div>
+</section>
+
+<div class="rail"></div>
+
+<section class="room shots">
+  <div class="in">
+    <h2>Break a rule and the lift says which one.</h2>
+    <p class="lede">Undo freely, retry instantly, and ask for a hint when you're stuck.</p>
+    <div class="strip" tabindex="0" role="region" aria-label="Screenshots from the game">
+      <figure><img src="assets/shot-play.jpg" alt="A lift partly filled with passengers; the squares their rules have closed are shaded" width="660" height="1434" loading="lazy"><figcaption>Drag passengers onto the floor. Shaded squares are already closed by someone's rule.</figcaption></figure>
+      <figure><img src="assets/shot-invalid.jpg" alt="A red banner in the game reads: Queen's attack path must stay clear" width="660" height="1434" loading="lazy"><figcaption>Put someone in the wrong square and the lift tells you what went wrong.</figcaption></figure>
+      <figure><img src="assets/shot-lesson.jpg" alt="A lesson card for the CEO showing where the CEO may stand" width="660" height="1434" loading="lazy"><figcaption>Each new passenger arrives with a short lesson.</figcaption></figure>
+      <figure><img src="assets/shot-mixer.jpg" alt="A Rule Mixer puzzle with number tiles and counts along the rows and columns" width="660" height="1434" loading="lazy"><figcaption>Finish the campaign to unlock the Rule Mixer, with number tiles and row and column counts.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="rail"></div>
+
+<section class="room inside">
+  <div class="in">
+    <h2>What's in the building</h2>
+    <div class="plaque board"><dl class="plaque-in dir">
+      <div><dt>69 campaign levels</dt><dd>One new passenger at a time, each followed by three puzzles that put them to work.</dd></div>
+      <div><dt>36 Rule Mixer puzzles</dt><dd>Unlocked when you finish the campaign, in three difficulties.</dd></div>
+      <div><dt>No time limit</dt><dd>A level never fails. Finish faster for more stars, or think as long as you like.</dd></div>
+      <div><dt>Plays offline</dt><dd>Made for short breaks, in portrait, with one hand.</dd></div>
+      <div><dt>Four languages</dt><dd>English, Deutsch, <span class="nb" lang="zh-Hans">简体中文</span> and <span class="nb" lang="zh-Hant">繁體中文</span>.</dd></div>
+      <div><dt>Free, with ads</dt><dd>A one-time purchase removes them. Nothing is a subscription.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<div class="rail"></div>
+
+<section class="room up" data-impeccable-ignore="cramped-padding">
+  <div class="in up-grid">
+    <div class="plaque panel"><div class="plaque-in">
+      <h2>Going up?</h2>
+      <p>Lift Logic is free on iPhone and iPad.</p>
+      <a class="call" href="https://apps.apple.com/app/id6842235384"><i></i>Free on the App Store</a>
+    </div></div>
+    <div class="stage">
+      <img class="door" src="assets/lift-door.webp" alt="" width="620" height="672" loading="lazy">
+      <img class="op" src="assets/operator-full.webp" alt="The lift operator tips her cap beside the lift door" width="720" height="912" loading="lazy">
+    </div>
+  </div>
+</section>
+
 </main>
+<div class="rail"></div>
+<footer>
+  <div class="in">
+    <span class="brand"><img src="assets/icon-64.png" alt="" width="64" height="64">Lift Logic</span>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <small>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</small>
+  </div>
+</footer>
+<script>
+(function(){
+  var car=document.getElementById('car'); if(!car) return;
+  var cells=[].slice.call(car.children), people=[].slice.call(car.querySelectorAll('button'));
+  var name=document.getElementById('rule-name'), text=document.getElementById('rule-text'), key=document.getElementById('rule-key');
+  function list(v){return v?v.split(' ').map(Number):[];}
+  function show(b){
+    var at=cells.indexOf(b), xs=list(b.dataset.x), os=list(b.dataset.o);
+    people.forEach(function(p){p.setAttribute('aria-pressed',p===b?'true':'false');});
+    cells.forEach(function(c,i){
+      var d=Math.abs((i>>2)-(at>>2))+Math.abs((i&3)-(at&3));   // marks spread outwards from the passenger
+      c.style.setProperty('--d',(d*70)+'ms');
+      c.classList.toggle('x',xs.indexOf(i)>-1); c.classList.toggle('o',os.indexOf(i)>-1);
+    });
+    name.textContent=b.dataset.n; text.textContent=b.dataset.r; key.textContent=b.dataset.k;
+  }
+  people.forEach(function(b){b.addEventListener('click',function(){show(b);});});
+})();
+</script>
 </body>
 </html>
